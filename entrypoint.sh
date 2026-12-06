@@ -62,7 +62,8 @@ if [[ $(psql -lqt -h ${PGHOST} -U ${PGUSER}  | cut -d '|' -f1  | sed 's/^[[:blan
     else
 	echo "LOADING cxgn_fixture.sql dump...";
 	psql -f t/data/fixture/cxgn_fixture.sql
-	(cd db && ./run_all_patches.pl -u ${PGUSER} -p ${PGPASSWORD} -h ${PGHOST} -d ${PGDATABASE} -e janedoe )
+	# the fixture needs its own patches between the db patches, as in t/test_fixture.pl
+	perl t/data/fixture/patches/run_fixture_and_db_patches.pl -u ${PGUSER} -p ${PGPASSWORD} -h ${PGHOST} -d ${PGDATABASE} -e janedoe -s 157
     fi
 
 
